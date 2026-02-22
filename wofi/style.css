@@ -1,0 +1,81 @@
+/* ---------- Window ---------- */
+window {
+    margin: 0px;
+    border: 1px solid #2a2a2a;
+    /* border-radius: 8px; */
+    background-color: #0e0e0e;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 14px;
+}
+
+/* ---------- Outer Box ---------- */
+#outer-box {
+    margin: 10px;
+}
+
+/* ---------- Input (Search Bar) ---------- */
+#input {
+    padding: 10px 12px;
+    border-radius: 6px;
+    border: none;
+    background-color: #121212;
+    color: #cfcfcf;
+}
+
+#input::placeholder {
+    color: #6b6b6b;
+}
+
+/* ---------- Scroll Area ---------- */
+#scroll {
+    margin-top: 10px;
+}
+
+/* ---------- Section Headers (Favorites / Suggestions) ---------- */
+#text {
+    margin-left: 6px;
+}
+
+#entry {
+    padding: 8px 10px;
+    border-radius: 6px;
+    color: #cfcfcf;
+}
+
+/* ---------- Entry Icons ---------- */
+#img {
+    margin-right: 10px;
+}
+
+/* ---------- Hover ---------- */
+#entry:hover {
+    background-color: #1c1c1c;
+}
+
+/* ---------- Selected ---------- */
+#entry:selected {
+    background: linear-gradient(90deg, #2a2a2a, #1a1a1a);
+    color: #ffffff;
+}
+
+/* ---------- Active text ---------- */
+#entry:selected #text {
+    color: #ffffff;
+}
+
+/* ---------- Separator line ---------- */
+#scroll > separator {
+    height: 1px;
+    background: #222;
+    margin: 6px 0;
+}
+
+/* ---------- Scrollbar ---------- */
+scrollbar {
+    width: 4px;
+}
+
+scrollbar slider {
+    background-color: #2a2a2a;
+    border-radius: 2px;
+}

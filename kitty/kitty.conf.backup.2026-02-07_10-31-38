@@ -1,0 +1,32 @@
+# SHELL
+shell /usr/bin/bash
+
+# MOD KEY
+kitty_mod ctrl+shift
+
+
+# FONTS
+font_family CaskaydiaCove Nerd Font Mono
+bold_font	CaskaydiaCove Nerd Font Mono Bold
+italic_font	CaskaydiaCove Nerd Font Mono Italic
+bold_italic_font	CaskaydiaCove Nerd Font Mono Bold Italic
+
+font_size 14
+
+# TRANSPARENCY
+background_opacity 1        
+
+# WINDOWS
+window_padding_width 20
+
+# LAYOUT
+enabled_layouts tall,*
+
+# TAB LOOK
+tab_bar_style powerline
+tab_powerline_style slanted
+tab_activity_symbol *
+
+; # MAPPED KEYS
+; map F1 new_window_with_cwd
+; map F2 launch --cwd=current /usr/bin/vi .

@@ -1,0 +1,43 @@
+#!/bin/bash
+
+# Check for dependencies
+if ! command -v bluetoothctl &> /dev/null; then
+    echo "Error: bluetoothctl is not installed."
+    exit 1
+fi
+
+if ! command -v fzf &> /dev/null; then
+    echo "Error: fzf is not installed."
+    exit 1
+fi
+
+# Get paired devices: Format -> MAC NAME
+devices=$(bluetoothctl paired-devices | awk '{print $2 " " substr($0, index($0,$3))}')
+
+if [ -z "$devices" ]; then
+    echo "No paired devices found."
+    exit 1
+fi
+
+# Select device using fzf
+selected=$(echo "$devices" | fzf --prompt="Select device to toggle: ")
+
+if [ -z "$selected" ]; then
+    echo "No device selected."
+    exit 0
+fi
+
+mac=$(echo "$selected" | awk '{print $1}')
+name=$(echo "$selected" | cut -d' ' -f2-)
+
+# Check if device is connected
+is_connected=$(bluetoothctl info "$mac" | grep -i "Connected: yes")
+
+if [ -n "$is_connected" ]; then
+    echo "Disconnecting from $name ($mac)..."
+    bluetoothctl disconnect "$mac"
+else
+    echo "Connecting to $name ($mac)..."
+    bluetoothctl connect "$mac"
+fi
+

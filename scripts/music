@@ -1,0 +1,3 @@
+#!/usr/bin/bash
+selected=$( /home/nav/apple_music/player/main $1 | fzf --height 16 | awk '{print $1}')
+/home/nav/apple_music/downloader/main --song $selected

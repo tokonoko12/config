@@ -1,0 +1,5 @@
+#!/usr/bin/bash
+
+dir="/home/nav/personal_projects"
+selected_project=$(ls $dir | wofi --show dmenu --height 400  --width 600 --prompt "Open Tmux Session")
+kitty --title "$selected_project[Tmux-Session]" tmux new -As $selected_project -- "cd $dir/$selected_project; nvim ."

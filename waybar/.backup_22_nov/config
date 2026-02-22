@@ -1,0 +1,118 @@
+{
+    "layer": "top",
+    "position": "top",
+    "exclusive": true,
+    "passthrough": false,
+    "gtk-layer-shell": true,
+    "ipc": false,
+    "reload_style_on_change": true,
+    "height": 15,
+
+    "modules-left": [
+        "niri/workspaces",
+        "niri/window"
+    ],
+
+    "modules-right": [
+        "cava",
+        "mpris",
+        "network",
+        "pulseaudio",
+        "clock",
+    ],
+
+
+
+
+    //Modules
+
+    //--------------------------------------
+
+    //Left Modules
+
+    "niri/workspaces": {
+        "format": "{icon}",
+        
+    },
+
+    "wlr/taskbar": {
+        "format": "{icon}",
+        "icon-size": 14,
+        "tooltip-format": "{title}",
+        "on-click": "activate",
+        "on-click-middle": "close",
+        "ignore-list": [
+        ],
+        "rewrite": {
+        }
+    },
+
+    "niri/window": {
+        "format": "{}",
+        "icon": true,
+        "icon-size": 18,
+    },
+
+    //Right Modules
+
+
+    "clock": {
+        "interval": 60,
+        "format": "{:%H:%M}",
+        "max-length": 25
+    },
+
+    "pulseaudio": {
+        "format": " {volume}%",
+        "format-bluetooth": "{volume}% {icon}",
+        "scroll-step": 1,
+        "on-click": "pavucontrol",
+        "tooltip": false,
+    },
+
+    "network": {
+        "format": "  {essid}",
+        "format-disconnected": "󰖪",
+        "max-length": 10
+    },
+
+     "cava": {
+         "framerate": 60,
+         "autosens": 1,
+         "bars": 14,
+         "lower_cutoff_freq": 50,
+         "higher_cutoff_freq": 10000,
+         "method": "pipewire",
+         "source": "auto",
+         "stereo": true,
+         "bar_delimiter": 0,
+         "noise_reduction": 0.77,
+         "input_delay": 2,
+         "hide_on_silence": true,
+         "format-icons": ["▁", "▂", "▃", "▄", "▅", "▆", "▇", "█" ],
+         "actions": {
+             "on-click-right": "mode"
+         }
+    },
+
+    "image#album-art": {
+        "exec":"/home/nav/.config/waybar/scripts/album-art",
+        "size": 32,
+        "interval": 2,  
+    },
+
+    "mpris": {
+        "format": "{title}",
+        "format-paused": "<i>{title}</i> {status_icon}",
+        "title-len": 20,
+        "player-icons": {
+            "default": "▶",
+            "mpv": "🎵"
+        },
+        "status-icons": {
+            "paused": "⏸"
+        },
+        "tooltip": false,
+        // "ignored-players": ["firefox"]
+    }
+}

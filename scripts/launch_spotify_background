@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+pkill spotify
+sleep 2
+xvfb-run -a spotify --ozone-platform=x11 & disown
+notify-send "Launched Spotify In Background"

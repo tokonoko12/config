@@ -1,0 +1,4 @@
+#! /bin/bash
+
+playerctl metadata | grep "firefox mpris:artUrl" | awk '{print $3}' | sed 's/file:\/\///'
+

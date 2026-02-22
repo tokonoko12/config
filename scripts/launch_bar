@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+
+pkill mybar
+sleep 2
+/usr/bin/python3 /home/nav/personal_projects/mybar/main.py

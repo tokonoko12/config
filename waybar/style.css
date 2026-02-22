@@ -1,0 +1,170 @@
+@define-color bg    #000;
+@define-color fg    #ccc5b9;
+@define-color black   #403d39;
+@define-color red   #eb5e28;
+@define-color white #fffcf2;
+@define-color white_opacity #fffcf2;
+@define-color border_color @fg;
+@define-color backgroundlight @bg;
+@define-color backgrounddark @red;
+
+@import "/home/nav/.config/waybar/waybar-mediaplayer/src/style.css";
+
+* {
+    border: none;
+    border-radius: 0;
+    min-height: 0;
+    font-family: "CaskaydiaCove Nerd Font Mono", monospace;
+    font-size: 12px;
+    padding: 0;
+}
+
+window#waybar {
+    background: @bg;
+    color: @fg;
+    padding: 2px;
+    /*border-bottom: 2px solid @border_color;*/
+}
+
+tooltip {
+    background-color: @bg;
+}
+
+#clock,
+#tray,
+#cpu,
+#memory,
+#battery,
+#network,
+#custom-monitor-laptop,
+#pulseaudio-slider {
+    margin: 2px 2px 0px 0px;
+    padding: 2px 8px;
+}
+
+#clock,
+#tray,
+#cpu,
+#memory,
+#battery,
+#custom-monitor-laptop,
+#network,
+#pulseaudio {
+    border-left: 2px solid @border_color;
+}
+
+/*#workspaces {
+    padding: 0 5px;
+    border-left: 2px solid @border_color;
+    border-right: 2px solid @border_color;
+}
+
+#workspaces button {
+    color: @fg;
+    padding: 4px 4px;
+}
+
+#workspaces button:hover {
+    color: @black;
+}
+
+#workspaces button.focused:hover {
+    color: @black;
+}
+
+#workspaces {
+    padding: 3px 0px;
+}
+
+#workspaces button.focused {
+    background-color: @red;
+}*/
+
+#workspaces button.active {
+    color: @red;
+}
+#workspaces button {
+    color: @fg;
+    padding: 0px 4px;
+    border-left: 2px solid @border_color;
+    border-right: 2px solid @border_color;
+}
+
+#workspaces button:hover {
+    color: @black;
+}
+
+#workspaces .taskbar-window {
+    padding: 2px;
+}
+
+#workspaces .taskbar-window.active {
+    background-color: @red;
+    color: @black;
+}
+
+#workspaces button.urgent {
+    background-color: @urgent-color;
+}
+
+#pulseaudio {
+    padding: 0px 5px;
+}
+
+#battery,
+#tray,
+#clock,
+#cpu,
+#pulseaudio,
+#memory {
+    color: @fg;
+}
+
+#mpris {
+    padding: 0 8px;
+    border-right: 2px solid @border_color;
+}
+
+#cava {
+    padding: 0 5px;
+    /*border-left: 2px solid @border_color;*/
+}
+
+#mpris.playing {
+    color: @red;
+}
+
+#pulseaudio-slider {
+    padding: 0;
+    padding-right: 10px;
+
+    margin: 0;
+}
+#pulseaudio-slider slider {
+    min-height: 0px;
+    min-width: 0px;
+    opacity: 0;
+    background-image: none;
+    box-shadow: none;
+}
+#pulseaudio-slider trough {
+    min-height: 10px;
+    min-width: 40px;
+    background: @black;
+    border: 1px solid @white;
+    padding: 2px;
+}
+#pulseaudio-slider highlight {
+    min-width: 10px;
+    background: @red;
+}
+
+#custom-mediaplayer {
+    /*font-size: 16px;*/
+    border-radius: 0;
+    border-right: 2px solid @border_color;
+    /*color: @bg;*/
+    font-weight: 500;
+    background-image: url("/tmp/waybar-mediaplayer-art.png");
+    /*background-size: 100% 100%;*/
+}

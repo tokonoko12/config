@@ -1,0 +1,45 @@
+#!/usr/bin/env bash
+
+readarray -t devices < <(bluetoothctl devices | grep "Device" | awk '{print $2}')
+
+declare -A device_names
+declare -A device_status
+
+for mac in "${devices[@]}"; do
+  conn_status=$(bluetoothctl info "$mac" | awk '/Connected/ {print $2}')
+  name=$(bluetoothctl info "$mac" | grep 'Name:' |awk '{for(i=2; i<=NF; i++) printf "%s ", $i; print ""}')
+  device_names["$mac"]="$name"
+  device_status["$mac"]="$conn_status"
+done
+
+display_list=()
+
+for mac in "${devices[@]}"; do
+  display_list+=("$mac ${device_names[$mac]} [${device_status[$mac]}]")
+done
+
+
+
+selected=$(printf "%s\n" "${display_list[@]}" | bemenu --fixed-height 80 -l '5 down' -p 'Other' -H 20 | awk '{print $1}')
+
+
+echo $selected
+if [ "${device_status[$selected]}" == "no" ]; then
+    bluetoothctl connect $selected
+    conn_status=$(bluetoothctl info "$selected" | awk '/Connected/ {print $2}')
+    if [ "$conn_status" == "yes" ]; then
+        notify-send "${device_names[$selected]} Connected Successfully"
+    else
+        notify-send "${device_names[$selected]} Failed to connect"
+    fi
+fi 
+
+if [ "${device_status[$selected]}" == "yes" ]; then
+    bluetoothctl disconnect $selected
+    conn_status=$(bluetoothctl info "$selected" | awk '/Connected/ {print $2}')
+    if [ "$conn_status" == "no" ]; then
+        notify-send "${device_names[$selected]} Disconnected Successfully"
+    else
+        notify-send "${device_names[$selected]} Failed to disconnect"
+    fi
+fi

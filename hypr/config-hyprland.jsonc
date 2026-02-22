@@ -1,0 +1,141 @@
+{
+  "position": "top",
+  "spacing": 0,
+  "height": 0,
+  "reload_style_on_change": true,
+  "layer": "top",
+  "custom/separator": {
+    "format": "|",
+    "interval": "once",
+    "tooltip": false,
+  },
+  "custom/left_separator": {
+    "format": "[",
+    "interval": "once",
+    "tooltip": false,
+  },
+  "custom/right_separator": {
+    "format": "]",
+    "interval": "once",
+    "tooltip": false,
+  },
+
+  "modules-left": ["hyprland/workspaces"],
+  "modules-center": [
+    "custom/left_separator",
+    "cava",
+    "image#album-art",
+    "mpris",
+    "cava",
+    "custom/right_separator",
+  ],
+  "modules-right": [
+    "custom/left_separator",
+    "cpu",
+    "custom/right_separator",
+    "custom/left_separator",
+    "memory",
+    "custom/right_separator",
+    "custom/left_separator",
+    "network",
+    "custom/right_separator",
+    "custom/left_separator",
+    "pulseaudio",
+    "pulseaudio/slider",
+    "custom/right_separator",
+    "custom/left_separator",
+    "clock",
+    "custom/right_separator",
+  ],
+
+  "hyprland/workspaces": {
+    "format": "{name}",
+    "sort-by": "number",
+  },
+
+  "cava": {
+    "framerate": 30,
+    "autosens": 1,
+    "bars": 6,
+    "lower_cutoff_freq": 50,
+    "higher_cutoff_freq": 10000,
+    "method": "pulse",
+    "source": "auto",
+    "stereo": true,
+    "bar_delimiter": 0,
+    "noise_reduction": 0.77,
+    "input_delay": 2,
+    "hide_on_silence": true,
+    "format-icons": ["▁", "▂", "▃", "▄", "▅", "▆", "▇", "█"],
+    "actions": {
+      "on-click-right": "mode",
+    },
+  },
+
+  "image#album-art": {
+    "exec": "/home/nav/scripts/album_art",
+    "size": 20,
+    "interval": 2,
+  },
+
+  "mpris": {
+    "format": "{title}",
+    "format-paused": "{status_icon} <i>{title}</i>",
+    "title-len": 20,
+    "player-icons": {
+      "default": "▶",
+      "mpv": "🎵",
+    },
+    "status-icons": {
+      "paused": "⏸",
+    },
+    "tooltip": true,
+    "player": "spotify",
+  },
+
+  "tray": {
+    "spacing": 10,
+    "tooltip": false,
+  },
+  "cpu": {
+    "format": "󰍛 {usage}%",
+    "interval": 2,
+    "states": {
+      "critical": 90,
+    },
+  },
+  "memory": {
+    "format": " {percentage}%",
+    "interval": 2,
+    "states": {
+      "critical": 80,
+    },
+  },
+  "network": {
+    "format-wifi": "󰣺 {bandwidthDownBits}",
+    "format-ethernet": "󰣺 {bandwidthDownBits}",
+    "format-disconnected": "󰣼",
+    "interval": 5,
+    "tooltip": false,
+  },
+  "custom/speaker-icon": {
+    "format": "|",
+    "interval": "once",
+    "tooltip": false,
+  },
+  "pulseaudio/slider": {
+    "min": 0,
+    "max": 100,
+    "orientation": "horizontal",
+  },
+  "pulseaudio": {
+    "format": " ",
+    "format-bluetooth": "{icon} ",
+    "scroll-step": 1,
+    "on-click": "pavucontrol",
+    "tooltip": false,
+  },
+  "clock": {
+    "format": "󰥔 {:%H:%M}",
+  },
+}

@@ -1,0 +1,28 @@
+# Packages To build --------------
+
+paru
+vicinea
+
+# --------------------------------
+
+# These are the packages available in the aur ---------------
+
+grim
+slurp
+neovim
+niri-git
+waybar-cava
+zen-twilight-bin
+firefox
+foot
+mako
+bemenu
+fuzzel
+fd
+fzf
+mpv
+chafa
+ffmpeg
+
+
+------------------------------------------------------------

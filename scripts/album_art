@@ -1,0 +1,16 @@
+#!/bin/sh
+
+player=$(playerctl -l | head -n 1)
+
+album_art=$(playerctl -p "$player" metadata 2>/dev/null | \
+       grep "mpris:artUrl" | awk '{print $3}')
+OUT_FILE="/tmp/album_art.jpg"
+
+if [[ "$album_art" == http* ]]; then
+    curl -s "$album_art" -o "$OUT_FILE"
+    echo "$OUT_FILE"
+else
+    FILE_PATH="${album_art#file://}"
+    echo "$FILE_PATH"
+fi
+

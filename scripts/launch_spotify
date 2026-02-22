@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+pkill spotify
+sleep 2
+env LIBVA_DRIVER_NAME=nvidia MOZ_DISABLE_RDD_SANDBOX=1 /usr/bin/prime-run spotify --uri=%u

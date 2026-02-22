@@ -1,0 +1,87 @@
+* {
+  font-family: "JetBrains Mono", monospace;
+  border: none;
+  border-radius: 0;
+  padding: 0px;
+}
+
+window#waybar {
+  /* background: #292928; */
+  background: #d5cabd;
+  border-bottom: 2px solid #d5cabd;
+  color: #fff;
+}
+
+
+#workspaces button {
+  color: #fff;
+  border-right: 1px solid #d5cabd;
+  padding: 0 4px;
+  font-weight: 800;
+  background: #292928;
+
+  border-bottom: 2px solid #d5cabd;
+}
+
+#workspaces button.focused {
+  background: #ff8066;
+  color: #000;
+}
+
+
+#battery.charging {
+  color: #aaffaa;
+}
+
+tooltip {
+  background: #1e1e2e;
+  color: #9ce2f0;
+  border: 1px solid #1a9eb3;
+}
+
+#window{
+    padding: 0 5px;
+    color: #000;
+    background: #d5cabd;
+    font-weight: 600;
+}
+
+.modules-center {
+    background: #d5cabd;
+}
+
+.modules-right {
+}
+
+#pulseaudio,
+#network,
+#clock,
+#image,
+#mpris,
+#cava{
+    background: #292928;
+    border-bottom: 2px solid #d5cabd;
+    color: #fff;
+    border-right: 1px solid #d5cabd;
+    padding:0 10px;
+    font-weight: 500;
+}
+
+#clock, #cava{
+    border-right: 1px solid #292928;
+}
+
+#cava {
+    padding-right: 4px;
+    color: #dbe4ee;
+}
+#mpris {
+    padding-left: 4px;
+    font-weight: 600;
+}
+
+
+#mpris.playing {
+    color: #ff8066;
+}
+

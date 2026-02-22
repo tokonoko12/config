@@ -1,0 +1,21 @@
+#!/bin/bash
+
+rm -rf ~/.config/scripts
+rm -rf ~/.config/hypr
+rm -rf ~/.config/waybar
+rm -rf ~/.config/niri
+rm -rf ~/.config/foot
+rm -rf ~/.config/kitty
+rm -rf ~/.config/quickshell
+rm -rf ~/.config/tmux
+rm -rf ~/.config/wofi
+
+ln -s $PWD/foot ~/.config/foot
+ln -s $PWD/kitty ~/.config/kitty
+ln -s $PWD/waybar ~/.config/waybar
+ln -s $PWD/niri ~/.config/niri
+ln -s $PWD/hypr ~/.config/hypr
+ln -s $PWD/quickshell ~/.config/quickshell
+ln -s $PWD/tmux ~/.config/tmux
+ln -s $PWD/scripts ~/.config/scripts
+ln -s $PWD/wofi ~/.config/wofi

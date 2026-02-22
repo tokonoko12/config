@@ -1,0 +1,19 @@
+#!/bin/bash
+
+monitor_name="$1"
+
+if [[ -z "$1" ]]; then
+  echo "Usage: $0 <monitor-name>"
+  exit 1
+fi
+
+monitor_current_state=$(
+  hyprctl -j monitors |
+  jq -r --arg name "$monitor_name" '.[] | select(.name == $name) | .disabled'
+)
+
+if [[ "$monitor_current_state" == "false" ]]; then
+  hyprctl keyword monitor "$monitor_name,disable"
+else
+  hyprctl keyword monitor "$monitor_name,preferred,0x0,1"
+fi
